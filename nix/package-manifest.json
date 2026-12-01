@@ -3,7 +3,7 @@
   "package": {
     "repo": "claude-code",
     "npmName": "@anthropic-ai/claude-code",
-    "version": "2.1.333"
+    "version": "2.1.334"
   },
   "binary": {
     "name": "claude",
@@ -20,38 +20,38 @@
     ]
   },
   "dist": {
-    "url": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-2.1.333.tgz",
-    "hash": "sha512-bJ3mSNv5ggNvqiR0aYAwx+cydq4eMogq81K85JROPJxY9JUdGSZWu5y2PKFjKnvPqQMD3t7TIDGHcNaMTiR4JA==",
+    "url": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-2.1.334.tgz",
+    "hash": "sha512-yMCkuvXBNicF9La9cXZyo2J1Szz1tbiihk5Bu9bGf5+QkC+xvd7ECx5UEuHVFY/f8w+pVN90HRKyWYtyMZuHRw==",
     "platforms": {
       "x86_64-linux": {
         "package": "@anthropic-ai/claude-code-linux-x64",
-        "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-2.1.333.tgz",
-        "hash": "sha512-DX5OhLe/2KSF8RhNE+qHfgksGAT4Cn8r9dpq1PNxNcQIg/6XPoOivqOTm3qjHOp0DDJPA01S9xeqSqvD5rV7ig=="
+        "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-2.1.334.tgz",
+        "hash": "sha512-yTE0god52MSUmvLiIasNaY2H3ZRaeP5Utdke0WhmmrZA4QrekCh8ZvzYCDRaYSBNFCwbsAOtz4i7cWrbQH5EHw=="
       },
       "aarch64-linux": {
         "package": "@anthropic-ai/claude-code-linux-arm64",
-        "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-linux-arm64/-/claude-code-linux-arm64-2.1.333.tgz",
-        "hash": "sha512-6ybiw7R7AhNUhPQfP43Y6Q2Mk4FDSY4paqppqr7gt29C4g8N1OQVHlJXtDna55KugMOn0WDlBZ9cmtcx/oMYmw=="
+        "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-linux-arm64/-/claude-code-linux-arm64-2.1.334.tgz",
+        "hash": "sha512-usyLSi9ubwuQgJJTG6yJ0jJZ4V6eGT/13gBTf+eSch45BN6FuF/WbFxr4ZKlT6YWFOctwAm7YApglGWXHuIheQ=="
       },
       "x86_64-linux-musl": {
         "package": "@anthropic-ai/claude-code-linux-x64-musl",
-        "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64-musl/-/claude-code-linux-x64-musl-2.1.333.tgz",
-        "hash": "sha512-wqUhg6JU3B50NNpJ3m8VsLXZthOQX4kF3woh9LPA2YdFnThI0j3xTpKmsgOsPC9Kju5wfP3xDoXbCFkUUiFrqA=="
+        "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64-musl/-/claude-code-linux-x64-musl-2.1.334.tgz",
+        "hash": "sha512-yl1r5yCXkKHDez2KKizduMaQ/fw2N+zmK8bNxG5bzxiV968rZ+FbQrBRuBs/EOx+oTOEMt/Cn6sl2dj3n4JW+g=="
       },
       "aarch64-linux-musl": {
         "package": "@anthropic-ai/claude-code-linux-arm64-musl",
-        "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-linux-arm64-musl/-/claude-code-linux-arm64-musl-2.1.333.tgz",
-        "hash": "sha512-uJFVT/aA+KJ74XU7LF2G1uBBRo2dx72x3NntdbkqeOmT45mtVHH0+YRHmdFM47tK39oJbBUNIUUrGWDv6YB8Pg=="
+        "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-linux-arm64-musl/-/claude-code-linux-arm64-musl-2.1.334.tgz",
+        "hash": "sha512-/nexhNfS4K+UtLJn033H1rr1e8nwnk47XMu7yLpRgGB6/8tWoiKqqf6HWlDYBjVXFPVlo0DyOGbqJjnzMw3rdA=="
       },
       "x86_64-darwin": {
         "package": "@anthropic-ai/claude-code-darwin-x64",
-        "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-x64/-/claude-code-darwin-x64-2.1.333.tgz",
-        "hash": "sha512-giIufr5vP4Ut3YchqfWH1o3/40VNUU38ENsQdPU6SRH/lpv8oeObBfZS37r8EWdQrBILVNDqTLc0Vx5AHWxFXw=="
+        "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-x64/-/claude-code-darwin-x64-2.1.334.tgz",
+        "hash": "sha512-qTPUABFnIlOutg+ZBZV7efU9CRpYxfj27aLEn/lkC7SGTZOexHZ9U6tM2MsYg2QveWo3HO4ubXtTQTdfUaqsuw=="
       },
       "aarch64-darwin": {
         "package": "@anthropic-ai/claude-code-darwin-arm64",
-        "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.333.tgz",
-        "hash": "sha512-sMGTBVBBJXhUzyKtuIH5kOoUafns3PgJN8vZ++JEWqd9IGX4RnfD3yKocUMrS4un/YjeXikIZzfr5t2JruAl+Q=="
+        "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.334.tgz",
+        "hash": "sha512-azMyWQtTR4f3I5rdlTHXu++Uj/4R0uW6hyZO/S1gD/b2EmTJAOb42wg9kD0ForO8kJJ7quGueTYv9s+sIDGUNw=="
       }
     }
   },
