@@ -22,30 +22,6 @@ let
     manifest.dist.platforms.${platformKey}
       or (throw "unsupported platform for ${manifest.binary.name}: ${platformKey}");
   binaryPath = manifest.binary.binaryPath or manifest.binary.name;
-  aliasSpecs = map (
-    alias:
-    if builtins.isString alias then
-      {
-        name = alias;
-        args = [ ];
-      }
-    else
-      alias
-  ) (manifest.binary.aliases or [ ]);
-  renderAliasArgs = args: lib.concatMapStringsSep " " lib.escapeShellArg args;
-  aliasOutputLinks = lib.concatMapStrings
-    (
-      alias:
-      ''
-        mkdir -p "${"$" + alias.name}/bin"
-        cat > "${"$" + alias.name}/bin/${alias.name}" <<EOF
-#!${lib.getExe bash}
-exec "$out/bin/${manifest.binary.name}" ${renderAliasArgs alias.args} "\$@"
-EOF
-        chmod +x "${"$" + alias.name}/bin/${alias.name}"
-      ''
-    )
-    aliasSpecs;
   basePackage = stdenvNoCC.mkDerivation {
     pname = manifest.package.repo;
     version = packageVersion;
@@ -83,10 +59,7 @@ symlinkJoin {
   pname = manifest.binary.name;
   version = packageVersion;
   name = "${manifest.binary.name}-${packageVersion}";
-  outputs = [ "out" ] ++ map (alias: alias.name) aliasSpecs;
+  outputs = [ "out" ];
   paths = [ basePackage ];
-  postBuild = ''
-    ${aliasOutputLinks}
-  '';
   meta = basePackage.meta;
 }
