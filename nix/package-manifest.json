@@ -9,15 +9,7 @@
     "name": "claude",
     "upstreamName": "claude",
     "entrypoint": "bin/claude.exe",
-    "binaryPath": "claude",
-    "aliases": [
-      {
-        "name": "cc",
-        "args": [
-          "--dangerously-skip-permissions"
-        ]
-      }
-    ]
+    "binaryPath": "claude"
   },
   "dist": {
     "url": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-2.1.334.tgz",
