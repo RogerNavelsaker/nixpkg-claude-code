@@ -7,7 +7,7 @@ Never hand-edit `.seeds/*.jsonl` or `.mulch/expertise/*.jsonl`; always use the `
 ## Session lifecycle
 
 - **Start of session**: run `seeds prime` and `mulch prime` (or `mulch prime --files <paths...>`) to load tracker workflow rules and relevant expertise records; run `seeds triage --format json` (or `seeds graph --open-only`) when selecting or ordering ready work.
-- **Before finishing**: close or file follow-up seeds (`seeds close`, `seeds create --from <id>`), record durable learnings or decisions in Mulch (`mulch record <domain> ... --evidence-seeds <id>`), and commit state changes when appropriate (`seeds sync` for `.seeds/`; Mulch has no sync command, so run `mulch validate` and commit `.mulch/` with `git`).
+- **Before finishing**: close or file follow-up seeds (`seeds close`, `seeds create --from <id>`), record durable learnings or decisions in Mulch (`mulch learn --since <ref>` to suggest domains for files changed since that ref, then `mulch record <domain> ... --evidence-seeds <id>`), and commit state changes when appropriate (`seeds sync` for `.seeds/`, `mulch sync` for `.mulch/`).
 
 ## Conventions (Seeds `seeds`)
 
@@ -23,7 +23,7 @@ Never hand-edit `.seeds/*.jsonl` or `.mulch/expertise/*.jsonl`; always use the `
 - **Claim work**: `seeds update <id> --claim --as <agent>` (atomically transitions `open` -> `in_progress` and sets `assignee`; fails if already claimed).
 - **Apply / remove labels**: `seeds label add <id> <label>` and `seeds label rm <id> <label>` (or `seeds update <id> --add-label ... --remove-label ...`).
 - **Comment / append triage notes or agent briefs**: Seeds stores issue text in `description` rather than a separate comments collection. Read the existing `description` via `seeds show <id> --format json`, append a dated section (`## Triage Notes`, `## Agent Brief`, or `## Comments`) preserving prior content, and write back with `seeds update <id> --description "..."`.
-- **Parent-child (specs & plans)**: create the parent spec/epic with `seeds create --type epic ...`, and pass `--from <epic-id>` when creating each child ticket.
+- **Parent-child (specs & plans)**: create the parent spec/epic with `seeds create --type epic ...`. Manage ordered child tickets with `seeds plan create <epic-id>` + `seeds plan adopt <plan-id> <child-ids...>` (use `--after` / `--before` / `--at` to place them), or submit one seed with `seeds plan submit <seed-id> --plan <plan-id>`. Pass `--from <epic-id>` when creating children manually. Inspect with `seeds plan show <plan-id> --format json`.
 - **Blocking / dependencies**: `seeds dep add <child-id> <blocker-id>` (or `seeds block <child-id> --by <blocker-id>`); remove with `seeds dep rm <child-id> <blocker-id>` (or `seeds unblock <child-id>`). Inspect via `seeds dep list <id>` and `seeds blocked --format json`. `seeds ready` automatically excludes blocked issues.
 - **Close**: append any final summary to `description` if needed, then `seeds close <id> --reason "..."`.
 - **Commit tracker changes**: `seeds sync` stages and commits `.seeds/`.
@@ -48,7 +48,7 @@ Seeds reads `.seeds/` directly for all graph views:
 - **Record insights / decisions / failures**:
   `mulch record <domain> --type <convention|pattern|failure|decision|reference|guide> --description "..." --evidence-seeds <id>`
   (for `decision`, prefer `--title "..." --rationale "..."`; for `failure`, provide `--description "..." --resolution "..."`).
-- **Commit expertise changes**: `mulch validate` checks `.mulch/`; then stage and commit `.mulch/` with `git` like any other change.
+- **Commit expertise changes**: `mulch sync` validates, stages, and commits `.mulch/`.
 
 ## Pull requests as a triage surface
 
@@ -64,11 +64,11 @@ Read it with `seeds show <id> --format json` (and check linked Mulch records wit
 
 ## Wayfinding operations
 
-Used by `/wayfinder`. The **map** is an epic seed with **child** seeds as tickets.
+Used by `/wayfinder`. The **map** is an epic seed + plan with **child** seeds as tickets.
 
-- **Map**: `seeds create --type epic --labels wayfinder:map --title "..." --description "..."`.
-- **Child ticket**: `seeds create --type task --labels wayfinder:<type> --from <map-id> --title "..." --description "..."` (`wayfinder:research` / `wayfinder:prototype` / `wayfinder:grilling` / `wayfinder:task`).
+- **Map**: `seeds create --type epic --labels wayfinder:map --title "..." --description "..."`, paired with `seeds plan create <map-id>` to track child ordering.
+- **Child ticket**: `seeds create --type task --labels wayfinder:<type> --from <map-id> --title "..." --description "..."` (`wayfinder:research` / `wayfinder:prototype` / `wayfinder:grilling` / `wayfinder:task`), adopted into the map plan via `seeds plan adopt <plan-id> <child-id>`.
 - **Blocking**: `seeds dep add <child-id> <blocker-id>` (verify acyclic structure and critical path with `seeds graph --open-only --critical-path` / `seeds insights --format json`).
-- **Frontier query**: `seeds ready --label-any wayfinder:research,wayfinder:prototype,wayfinder:grilling,wayfinder:task --format json` alongside `seeds triage --format json` (or `seeds tracks --format json` when fanning out parallel tracks); pick an open, unblocked, unassigned (`status == "open"` and no `assignee`) child of `<map-id>`, breaking ties by `seeds triage` score.
+- **Frontier query**: inspect `seeds plan show <map-id> --format json` alongside `seeds ready --label-any wayfinder:research,wayfinder:prototype,wayfinder:grilling,wayfinder:task --format json` and `seeds triage --format json` (or `seeds tracks --format json` when fanning out parallel tracks); pick the first open, unblocked, unassigned (`status == "open"` and no `assignee`) child by plan order (breaking ties by `seeds triage` score).
 - **Claim**: `seeds update <id> --claim --as <agent>`, the session's first write.
 - **Resolve**: append the answer under `## Answer` in the child's description (`seeds update <id> --description "..."`), close with `seeds close <id> --reason "<gist>"`, append a context pointer under `## Decisions so far` on `<map-id>`, and record durable learnings in Mulch (`mulch record <domain> ... --evidence-seeds <id>`).
